@@ -23,7 +23,6 @@ import {
   IconCopy,
   IconFile,
   IconFileDelta,
-  IconFileDownload,
   IconFolderOpen,
   IconSearch
 } from "@tabler/icons-react";
@@ -44,6 +43,7 @@ import { type DirEntry, type DirManifest, type MountedSnapshot } from "../core/t
 import sizeDisplayName from "../utils/formatSize";
 import { onlyUnique } from "../utils/onlyUnique";
 import DirectoryCrumbs from "./components/DirectoryCrumbs";
+import DownloadObjectButton from "./components/DownloadObjectButton";
 import MountButton from "./components/MountButton";
 import { fileIcons } from "./fileIcons";
 import RestoreModal from "./modals/RestoreModal";
@@ -241,19 +241,7 @@ function SnapshotDirectory() {
               title: <IconClick size={16} />,
               width: "0%",
               textAlign: "right",
-              render: (item) =>
-                !item.obj.startsWith("k") && (
-                  <Tooltip label={t`Download`}>
-                    <ActionIcon
-                      variant="subtle"
-                      color="blue.5"
-                      component="a"
-                      href={`/api/v1/objects/${item.obj}?fname=${encodeURIComponent(item.name)}`}
-                    >
-                      <IconFileDownload size={18} />
-                    </ActionIcon>
-                  </Tooltip>
-                )
+              render: (item) => !item.obj.startsWith("k") && <DownloadObjectButton objId={item.obj} name={item.name} />
             }
           ]}
           sortStatus={sortStatus}

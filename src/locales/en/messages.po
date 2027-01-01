@@ -541,7 +541,7 @@ msgstr "Do you want to delete the selected <0>{0} snapshots</0>?"
 msgid "Do you want to delete the selected snapshot?"
 msgstr "Do you want to delete the selected snapshot?"
 
-#: src/snapshot-directory/SnapshotDirectory.tsx:246
+#: src/snapshot-directory/components/DownloadObjectButton.tsx:29
 msgid "Download"
 msgstr "Download"
 
