@@ -90,6 +90,16 @@ export interface IKopiaService {
   getMountedSnapshot(root: string): Promise<ApiResponse<MountedSnapshot>>;
   unMountSnapshot(root: string): Promise<ApiResponse<unknown>>;
   getMountedSnapshots(): Promise<ApiResponse<MountsResponse>>;
+  clientGetFile(
+    objectId: string,
+    fileName: string
+  ): Promise<
+    ApiResponse<{
+      content: ArrayBuffer;
+      contentType: string;
+      contentDisposition: string;
+    }>
+  >;
 }
 
 export class KopiaService implements IKopiaService {
@@ -274,6 +284,18 @@ export class KopiaService implements IKopiaService {
   public getMountedSnapshots(): Promise<ApiResponse<MountsResponse>> {
     return this.get(`/api/${this.instance}/v1/mounts`);
   }
+  public clientGetFile(
+    objectId: string,
+    fileName: string
+  ): Promise<
+    ApiResponse<{
+      content: ArrayBuffer;
+      contentType: string;
+      contentDisposition: string;
+    }>
+  > {
+    return this.getBlob(`/api/${this.instance}/v1/objects/${objectId}?fname=${encodeURIComponent(fileName)}`);
+  }
 
   // Privates
   private async requestWrapper<T>(requestFunc: () => Promise<T>): Promise<ApiResponse<T>> {
@@ -368,6 +390,28 @@ export class KopiaService implements IKopiaService {
         auth: this.authInfo
       });
       return response.data;
+    });
+  }
+  private async getBlob(path: string): Promise<
+    ApiResponse<{
+      content: ArrayBuffer;
+      contentType: string;
+      contentDisposition: string;
+    }>
+  > {
+    return await this.requestWrapper(async () => {
+      const response = await axios({
+        method: "GET",
+        url: path,
+        responseType: "arraybuffer",
+        auth: this.authInfo
+      });
+      console.log(response.headers);
+      return {
+        content: response.data as ArrayBuffer,
+        contentDisposition: response.headers["content-disposition"] as string,
+        contentType: response.headers["content-type"] as string
+      };
     });
   }
 }
